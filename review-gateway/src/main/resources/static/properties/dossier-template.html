@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dossier Repayment schedule ARB</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; direction: rtl; }
+        .header { border-bottom: 2px solid #004b32; padding-bottom: 10px; margin-bottom: 20px; }
+        .title { color: #004b32; font-size: 20px; font-weight: bold; }
+        .grid-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .grid-table th, .grid-table td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        .grid-table th { background-color: #f2f7f4; color: #004b32; }
+        .watermark { position: fixed; top: 30%; right: 25%; font-size: 60px; color: rgba(0,0,0,0.06); transform: rotate(-30deg); display: ##chk_flagwatermark##; width: ##chk_logowidth##; }
+    </style>
+</head>
+<body>
+    <div class="watermark">##wsname##</div>
+
+    <div class="header">
+        <div class="title">##company_name## - جدول سداد التسهيلات (Dossier Repayment Schedule)</div>
+        <div>تاريخ الإنشاء: ##generation_date## | الفرع: ##branchNum## | مدير العلاقات: ##user_name##</div>
+    </div>
+
+    <section>
+        <h3>بيانات الشركة والعميل</h3>
+        <table class="grid-table">
+            <tr>
+                <th>اسم المنشأة</th>
+                <td>##entity_name##</td>
+                <th>الرقم الموحد (CIC)</th>
+                <td>##cic##</td>
+            </tr>
+            <tr>
+                <th>المدينة</th>
+                <td>##user_city##</td>
+                <th>رقم المعاملة (WI Name)</th>
+                <td>##winame##</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h3>تفاصيل التسهيل الائتماني والطلب</h3>
+        <table class="grid-table">
+            <tr>
+                <th>نوع المنتج</th>
+                <td>##product_type##</td>
+                <th>مبلغ التمويل المطلوب</th>
+                <td>##request_amt## SAR</td>
+            </tr>
+            <tr>
+                <th>مدة التمويل</th>
+                <td>##tanure## شهر</td>
+                <th>دورية السداد</th>
+                <td>##frequency##</td>
+            </tr>
+            <tr>
+                <th>رقم حساب الصرف</th>
+                <td>##DISBBURSAL_ACC_NO_NON_FORMATTED##</td>
+                <th>تاريخ العقد</th>
+                <td>##contract_date##</td>
+            </tr>
+            <tr>
+                <th>هامش الربح المقترح</th>
+                <td>##porposed_rate## %</td>
+                <th>النسبة السنوية الفعلية (APR)</th>
+                <td>##APR## %</td>
+            </tr>
+            <tr>
+                <th>معدل العائد الداخلي (IRR)</th>
+                <td>##IRR## %</td>
+                <th>قيمة القسط الدوري</th>
+                <td>##Installment_amt## SAR</td>
+            </tr>
+            <tr>
+                <th>إجمالي مبلغ الربح</th>
+                <td>##total_pf## SAR</td>
+                <th>إجمالي المبلغ المستحق</th>
+                <td>##TOTAL_AMOUNT## SAR</td>
+            </tr>
+            <tr>
+                <th>إجمالي الرسوم الإدارية</th>
+                <td>##Big_amt## SAR</td>
+                <th>تاريخ أول قسط</th>
+                <td>##first_repy_dt## (قسط أول: ##First_inst_amt##)</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h3>تفاصيل الرسوم الإدارية والوساطة</h3>
+        <table class="grid-table">
+            <tr>
+                <th>نسبة الرسوم الإدارية</th>
+                <td>##fees_per## %</td>
+                <th>إجمالي الرسوم الإدارية</th>
+                <td>##total_fee_AMT## SAR</td>
+            </tr>
+            <tr>
+                <th>نسبة رسوم الوساطة</th>
+                <td>##fees_peer1## %</td>
+                <th>إجمالي رسوم الوساطة</th>
+                <td>##total_fee_AMTT1## SAR</td>
+            </tr>
+            <tr>
+                <th>الرسوم الإضافية</th>
+                <td colspan="3">##total_fee_AMT2## SAR</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h3>جدول الأقساط والاستهلاك (Amortization Grid)</h3>
+        <!-- Grid Amortization Table Reference -->
+        <table id="grid_Amortization_grid" class="grid-table">
+            <thead>
+                <tr>
+                    <th>رقم القسط</th>
+                    <th>تاريخ القسط (ميلادي)</th>
+                    <th>تاريخ القسط (هجري)</th>
+                    <th>مبلغ القسط</th>
+                    <th>أصل المبلغ</th>
+                    <th>الربح</th>
+                    <th>الرصيد المتبقي</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows loaded dynamically by TemplateGen via grid_Amortization_grid -->
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h3>المفوضون بالتوقيع (Authorized Signatories)</h3>
+        <!-- Grid Authorized Signatories Reference -->
+        <table id="grid_Authorised_signatory_grids" class="grid-table">
+            <thead>
+                <tr>
+                    <th>اسم المفوض</th>
+                    <th>رقم الهوية الوطنية / الإقامة</th>
+                    <th>التوقيع</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows loaded dynamically by TemplateGen via grid_Authorised_signatory_grids -->
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

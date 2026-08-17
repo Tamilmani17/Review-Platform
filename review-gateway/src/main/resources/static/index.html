@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Single portal for database, code, process, and property-query reviews.">
+    <title>Review Platform</title>
+    <link rel="stylesheet" href="theme.css?v=20260815-1">
+    <link rel="stylesheet" href="portal.css?v=20260815-1">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">QUALITY ENGINEERING PORTAL</p>
+        <h1>Review Platform</h1>
+        <p>One entry point for database scripts, application code, processes, and configuration queries.</p>
+    </div>
+    <div class="topbar-actions">
+        <div id="themeSelectorMount"></div>
+        <span class="environment">Internal tool</span>
+    </div>
+</header>
+
+<main>
+    <nav class="tabs" aria-label="Review modules">
+        <button class="tab active" type="button" data-module="tsql">T-SQL review</button>
+        <!--button class="tab" type="button" data-module="code">Code review</button-->
+        <button class="tab" type="button" data-module="process">Process XML</button>
+        <button class="tab" type="button" data-module="properties">Property queries</button>
+    </nav>
+
+    <section class="module active" data-panel="tsql">
+        <div class="module-heading">
+            <div>
+                <p class="eyebrow">DATABASE REVIEW</p>
+                <h2>T-SQL Quality Analyzer</h2>
+            </div>
+            <span class="status">Available</span>
+        </div>
+        <iframe title="T-SQL Quality Analyzer" src="tsql/index.html" loading="eager"></iframe>
+    </section>
+
+    <section class="module placeholder" data-panel="code" hidden>
+        <h2>Java and JavaScript code review</h2>
+        <p>This module will provide coding-standard checks, duplicate-code detection, and weak-logic findings.</p>
+        <span>Planned module</span>
+    </section>
+
+    <section class="module" data-panel="process" hidden>
+        <div class="module-heading">
+            <div>
+                <p class="eyebrow">PROCESS DEFINITION REVIEW</p>
+                <h2>Process XML Analyzer</h2>
+            </div>
+            <span class="status">Available</span>
+        </div>
+        <iframe title="Process XML Analyzer" src="process/index.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="module" data-panel="properties" hidden>
+        <div class="module-heading">
+            <div>
+                <p class="eyebrow">CONFIGURATION REVIEW</p>
+                <h2>Property Query Analyzer</h2>
+            </div>
+            <span class="status">Available</span>
+        </div>
+        <iframe title="Property Query Analyzer" src="properties/index.html" loading="lazy"></iframe>
+    </section>
+</main>
+<script src="theme-manager.js?v=20260815-1"></script>
+<script src="portal.js?v=20260815-1" defer></script>
+</body>
+</html>

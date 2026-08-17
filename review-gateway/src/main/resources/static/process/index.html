@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Business-level process XML comparison and change detection engine for Newgen OmniFlow/iBPS definition archives.">
+    <title>Process XML Comparison Analyzer</title>
+    <link rel="stylesheet" href="../theme.css?v=20260816-1">
+    <link rel="stylesheet" href="styles.css?v=20260816-1">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">PROCESS DEFINITION REVIEW · BUSINESS-LEVEL XML CHANGE DETECTION</p>
+        <h1>Process XML Analyzer</h1>
+        <p class="subtitle">Compare before & after process definition ZIP archives to detect business-level modifications, added worksteps, updated decisions, and routing transitions without inspecting raw XML.</p>
+    </div>
+    <div class="topbar-actions">
+        <div id="themeSelectorMount"></div>
+        <button id="loadSampleBtn" class="button highlight-btn liquid-press" type="button" title="Load sample process ZIPs with added worksteps">Load Workstep Sample</button>
+        <button id="exportJsonBtn" class="button secondary liquid-press" type="button" disabled title="Export analysis report as JSON">Export JSON</button>
+        <button id="exportCsvBtn" class="button secondary liquid-press" type="button" disabled title="Export summary as CSV">Export CSV</button>
+    </div>
+</header>
+
+<main>
+    <section class="panel workspace">
+        <div class="panel-heading">
+            <div>
+                <p class="step">STEP 01</p>
+                <h2>Upload Process Definition Archives</h2>
+            </div>
+            <div class="input-actions">
+                <button id="clearAllBtn" class="button ghost liquid-press" type="button">Clear</button>
+            </div>
+        </div>
+
+        <div class="dual-zip-grid">
+            <!-- Before ZIP Dropzone -->
+            <div id="beforeDropZone" class="zip-drop-zone">
+                <div class="drop-zone-header">
+                    <span class="zip-label-pill before-pill">BEFORE (BASELINE / BACKUP)</span>
+                    <span id="beforeFileBadge" class="file-status-badge">No file selected</span>
+                </div>
+                <div class="drop-zone-content">
+                    <div class="drop-icon">📦</div>
+                    <p class="drop-title">Drop <strong>Before ZIP</strong> here or click to browse</p>
+                    <p class="drop-sub">Process definition backup archive prior to modification</p>
+                    <input id="beforeFileInput" type="file" accept=".zip" class="sr-only">
+                    <button id="beforeBrowseBtn" class="button secondary file-btn liquid-press" type="button">Browse Before ZIP</button>
+                    <div id="beforeFileInfo" class="selected-file-info" hidden>
+                        <span class="file-name-text"></span>
+                        <span class="file-size-text"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- After ZIP Dropzone -->
+            <div id="afterDropZone" class="zip-drop-zone">
+                <div class="drop-zone-header">
+                    <span class="zip-label-pill after-pill">AFTER (TARGET / MODIFIED)</span>
+                    <span id="afterFileBadge" class="file-status-badge">No file selected</span>
+                </div>
+                <div class="drop-zone-content">
+                    <div class="drop-icon">🚀</div>
+                    <p class="drop-title">Drop <strong>After ZIP</strong> here or click to browse</p>
+                    <p class="drop-sub">Exported process definition archive containing recent changes</p>
+                    <input id="afterFileInput" type="file" accept=".zip" class="sr-only">
+                    <button id="afterBrowseBtn" class="button secondary file-btn liquid-press" type="button">Browse After ZIP</button>
+                    <div id="afterFileInfo" class="selected-file-info" hidden>
+                        <span class="file-name-text"></span>
+                        <span class="file-size-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="run-row">
+            <button id="compareBtn" class="button primary liquid-press" type="button" disabled>Compare Process Archives</button>
+            <p id="statusText" class="status-text" role="status">Select or drop both Before and After ZIP archives to run comparison.</p>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results" hidden>
+        <!-- Summary Cards Grid -->
+        <div class="summary-grid">
+            <div class="metric-card card-added">
+                <span>Total Added</span>
+                <strong id="metricAdded">0</strong>
+                <small>New Business Objects</small>
+            </div>
+            <div class="metric-card card-modified">
+                <span>Total Modified</span>
+                <strong id="metricModified">0</strong>
+                <small>Updated Configurations</small>
+            </div>
+            <div class="metric-card card-removed">
+                <span>Total Removed</span>
+                <strong id="metricRemoved">0</strong>
+                <small>Deleted Objects</small>
+            </div>
+            <div class="metric-card card-worksteps">
+                <span>Worksteps</span>
+                <strong id="metricWorksteps">0</strong>
+                <small>User & System Steps</small>
+            </div>
+            <div class="metric-card card-decisions">
+                <span>Decisions</span>
+                <strong id="metricDecisions">0</strong>
+                <small>Routing & Rules</small>
+            </div>
+            <div class="metric-card card-links">
+                <span>Connections</span>
+                <strong id="metricLinks">0</strong>
+                <small>Stage Transitions</small>
+            </div>
+            <div class="metric-card card-files">
+                <span>Files Changed</span>
+                <strong id="metricFiles">0 / 0</strong>
+                <small id="metricFilesSub">Total XML Inventory</small>
+            </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="findings-filter-toolbar">
+            <div class="filter-controls-row">
+                <div class="search-box-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input id="searchInput" type="search" placeholder="Search by name, ID, category, description, XML file, or property..." class="search-box" aria-label="Search changes">
+                    <button id="clearProcessSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">×</button>
+                </div>
+                <div class="rule-select-wrapper">
+                    <label for="processCategorySelect" class="sr-only">Filter by Object Category</label>
+                    <select id="processCategorySelect" class="rule-select" aria-label="Filter by object category">
+                        <option value="ALL">All Categories</option>
+                    </select>
+                </div>
+                <div class="view-mode-toggle">
+                    <button id="processViewModeListBtn" class="mode-btn active" type="button" title="View as Flat List">📋 List View</button>
+                    <button id="processViewModeGroupBtn" class="mode-btn" type="button" title="Group Changes by Category">📑 Group by Category</button>
+                </div>
+            </div>
+
+            <div class="filter-chips-row">
+                <div class="filter-group">
+                    <span class="filter-group-label">Change Type:</span>
+                    <div class="filter-chips-group">
+                        <button class="filter-pill active" data-filter="all" type="button">All (<span id="countAll">0</span>)</button>
+                        <button class="filter-pill" data-filter="added" type="button">Added (<span id="countAdded">0</span>)</button>
+                        <button class="filter-pill" data-filter="modified" type="button">Modified (<span id="countModified">0</span>)</button>
+                        <button class="filter-pill" data-filter="removed" type="button">Removed (<span id="countRemoved">0</span>)</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-group-label">Category:</span>
+                    <div id="processCategoryChips" class="filter-chips-group"></div>
+                </div>
+                <button id="resetProcessFiltersBtn" class="button ghost reset-filters-btn hidden" type="button">Reset Filters</button>
+            </div>
+
+            <div class="filter-status-row">
+                <span id="processFilterCountText" class="filter-count-text">Showing 0 of 0 changes</span>
+                <div id="processActiveFilterTags" class="active-filter-tags"></div>
+            </div>
+        </div>
+
+        <!-- Hierarchical Business Changes List -->
+        <div id="changesContainer" class="changes-list"></div>
+
+        <!-- Grouped Category Accordion Container -->
+        <div id="processGroupedContainer" class="grouped-issues-list hidden"></div>
+    </section>
+</main>
+
+<script src="../theme-manager.js?v=20260816-1"></script>
+<script src="app.js?v=20260816-1"></script>
+</body>
+</html>

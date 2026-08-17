@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="Offline static analysis for Microsoft SQL Server database scripts">
+    <title>T-SQL Quality Analyzer</title>
+    <link rel="stylesheet" href="styles.css?v=20260814-2">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">SQL SERVER · STATIC ANALYSIS</p>
+        <h1>T-SQL Quality Analyzer</h1>
+        <p class="subtitle">Find performance risks, reliability bugs, vulnerabilities, and maintainability issues without executing SQL.</p>
+    </div>
+    <button id="rulesButton" class="button secondary" type="button">View rules</button>
+</header>
+
+<main>
+    <section class="workspace panel">
+        <div class="panel-heading">
+            <div>
+                <p class="step">01 · INPUT</p>
+                <h2>SQL Server script</h2>
+            </div>
+            <div class="input-actions">
+                <label class="button secondary file-button" for="fileInput">Choose .sql file</label>
+                <input id="fileInput" type="file" accept=".sql,text/plain" hidden>
+                <button id="sampleButton" class="button ghost" type="button">Load sample</button>
+                <button id="clearButton" class="button ghost" type="button">Clear</button>
+            </div>
+        </div>
+        <div id="dropZone" class="drop-zone">
+            <label for="fileName">File name</label>
+            <input id="fileName" class="file-name" value="inline.sql" maxlength="180" autocomplete="off">
+            <label class="sr-only" for="sqlInput">T-SQL source</label>
+            <textarea id="sqlInput" spellcheck="false" placeholder="Paste a procedure, function, trigger, view, DDL, or DML script here"></textarea>
+            <p class="drop-hint">Paste SQL above or drop one UTF-8 .sql file here. Standalone GO commands are handled as batches. Maximum 1 MB.</p>
+        </div>
+        <div class="run-row">
+            <p id="statusText" class="status-text" role="status" aria-live="polite">Ready to analyze.</p>
+            <button id="analyzeButton" class="button primary" type="button">Analyze script</button>
+        </div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-header">
+            <div>
+                <p class="step">02 · RESULTS</p>
+                <h2 id="resultFile">Analysis</h2>
+            </div>
+            <div class="input-actions">
+                <button id="jsonButton" class="button secondary" type="button">Download JSON</button>
+                <button id="csvButton" class="button secondary" type="button">Download CSV</button>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <article id="gateCard" class="metric-card gate-card">
+                <span>Quality gate</span>
+                <strong id="gateValue">—</strong>
+                <small id="gateReason">—</small>
+            </article>
+            <article class="metric-card">
+                <span>Total issues</span>
+                <strong id="totalIssues">0</strong>
+                <small id="severitySummary">—</small>
+            </article>
+            <article class="metric-card">
+                <span>Complexity</span>
+                <strong id="complexityScore">0</strong>
+                <small id="complexityRisk">—</small>
+            </article>
+            <article class="metric-card">
+				<span>Detected type / batches</span>
+				<strong id="objectType">—</strong>
+				<small id="batchSummary">—</small>
+			</article>
+            <article class="metric-card">
+				<span>Lines / statements</span>
+                <strong id="sizeMetric">0 / 0</strong>
+                <small id="analysisTime">—</small>
+            </article>
+            <article class="metric-card latency-metric-card">
+                <span>Estimated Runtime</span>
+                <strong id="execRuntimeEstimate">—</strong>
+                <small id="execRuntimeBreakdown">Volume scalability projection</small>
+            </article>
+        </div>
+
+        <div class="details-grid">
+            <article class="panel compact-panel">
+                <h3>Complexity profile</h3>
+                <dl class="metric-list">
+                    <div><dt>Cyclomatic</dt><dd id="cyclomatic">0</dd></div>
+                    <div><dt>Max nesting</dt><dd id="nesting">0</dd></div>
+                    <div><dt>Loops</dt><dd id="loops">0</dd></div>
+                    <div><dt>Dynamic SQL</dt><dd id="dynamicSql">0</dd></div>
+                </dl>
+            </article>
+            <article class="panel compact-panel">
+                <h3>Severity filter</h3>
+                <div id="filters" class="filters"></div>
+                <p class="muted">Select a severity to narrow the findings.</p>
+            </article>
+        </div>
+
+        <section id="scalabilitySection" class="panel scalability-main-panel hidden">
+            <div class="panel-heading">
+                <div>
+                    <p class="step">ESTIMATED RUNTIME & SCALABILITY</p>
+                    <h2>Data Volume Scalability & Execution Cost</h2>
+                </div>
+                <span id="scriptComplexityClass" class="complexity-badge">O(log N)</span>
+            </div>
+            <div class="scalability-grid">
+                <div class="tier-card tier-fast">
+                    <span class="tier-label">🟢 Small (< 10K)</span>
+                    <span id="tierTime10k" class="tier-time">—</span>
+                    <span class="tier-sub">Development / Test</span>
+                </div>
+                <div id="tierCard100k" class="tier-card tier-fast">
+                    <span class="tier-label">🟢 Medium (100K)</span>
+                    <span id="tierTime100k" class="tier-time">—</span>
+                    <span class="tier-sub">Standard Branch Load</span>
+                </div>
+                <div id="tierCard1m" class="tier-card tier-moderate">
+                    <span class="tier-label">🟡 Large (1M Rows)</span>
+                    <span id="tierTime1m" class="tier-time">—</span>
+                    <span class="tier-sub">Production Base</span>
+                </div>
+                <div id="tierCard10m" class="tier-card tier-critical">
+                    <span class="tier-label">🔴 Peak (10M+ Rows)</span>
+                    <span id="tierTime10m" class="tier-time">—</span>
+                    <span class="tier-sub">High Volume Peak</span>
+                </div>
+            </div>
+            <div id="bottlenecksContainer" class="bottlenecks-container hidden">
+                <div class="bottlenecks-title">⚠️ Performance Bottlenecks & Complexity Drivers:</div>
+                <ul id="bottlenecksList" class="bottlenecks-list"></ul>
+            </div>
+            <div id="optAdviceBox" class="opt-advice-box hidden">
+                <span>💡</span>
+                <div id="optAdviceText"></div>
+            </div>
+        </section>
+
+        <section class="panel issues-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="step">FINDINGS & ISSUES</p>
+                    <h2 id="findingsTitle">Issues</h2>
+                </div>
+                <div class="view-mode-toggle">
+                    <button id="viewModeListBtn" class="mode-btn active" type="button" title="Flat List View">📋 List View</button>
+                    <button id="viewModeGroupBtn" class="mode-btn" type="button" title="Group Findings by Rule">📑 Group by Rule</button>
+                </div>
+            </div>
+
+            <!-- Enhanced Findings Filter Toolbar -->
+            <div class="findings-filter-toolbar">
+                <div class="filter-controls-row">
+                    <div class="search-box-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input id="issuesSearchInput" class="search-box" type="search" placeholder="Search by rule ID (e.g. TSA-MAINT-003), text, line, or snippet..." aria-label="Search findings">
+                        <button id="clearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">×</button>
+                    </div>
+                    <div class="rule-select-wrapper">
+                        <label for="ruleSelectFilter" class="sr-only">Filter by Rule</label>
+                        <select id="ruleSelectFilter" class="rule-select" aria-label="Filter by rule">
+                            <option value="ALL">All Rules (All findings)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-chips-row">
+                    <div class="filter-group">
+                        <span class="filter-group-label">Severity:</span>
+                        <div id="findingsSeverityFilters" class="filter-chips-group"></div>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-group-label">Type:</span>
+                        <div id="findingsTypeFilters" class="filter-chips-group"></div>
+                    </div>
+                    <button id="resetFiltersBtn" class="button ghost reset-filters-btn hidden" type="button">Reset Filters</button>
+                </div>
+
+                <div id="filterStatusRow" class="filter-status-row">
+                    <span id="filterCountText" class="filter-count-text">Showing 0 of 0 findings</span>
+                    <div id="activeFilterTags" class="active-filter-tags"></div>
+                </div>
+            </div>
+
+            <!-- List of Issues Container -->
+            <div id="issuesList" class="issues-list"></div>
+
+            <!-- Grouped Issues Accordion Container -->
+            <div id="groupedIssuesList" class="grouped-issues-list hidden"></div>
+        </section>
+    </section>
+</main>
+
+<dialog id="rulesDialog">
+    <div class="dialog-heading">
+        <div>
+            <p class="step">RULE CATALOG</p>
+            <h2>Built-in static rules</h2>
+        </div>
+        <button id="closeRulesButton" class="icon-button" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="rulesList" class="rules-list"><p class="muted">Loading rules…</p></div>
+</dialog>
+
+<template id="issueTemplate">
+    <article class="issue">
+        <div class="issue-meta">
+            <span class="severity-badge"></span>
+            <span class="type-badge"></span>
+            <span class="location"></span>
+            <code class="rule-id"></code>
+        </div>
+        <h3 class="issue-title"></h3>
+        <p class="issue-message"></p>
+        <pre class="snippet"><code></code></pre>
+        <div class="recommendation">
+            <strong>Recommended change</strong>
+            <p></p>
+        </div>
+    </article>
+</template>
+
+<script src="app.js?v=20260814-2" defer></script>
+</body>
+</html>

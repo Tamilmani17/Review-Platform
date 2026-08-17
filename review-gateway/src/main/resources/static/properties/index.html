@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Static review and SQL quality analysis for properties files and query catalogs">
+    <title>Property & Template Query Analyzer</title>
+    <link rel="stylesheet" href="../theme.css?v=20260815-1">
+    <link rel="stylesheet" href="styles.css?v=20260815-1">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">CONFIGURATION & TEMPLATE VALIDATION · PROPERTY QUERIES</p>
+        <h1>Property Query & Template Analyzer</h1>
+        <p class="subtitle">Validate Dossier template configurations, INI table & grid sections, column mapping integrity (<code>col_lbl</code> & <code>TEMP_DB_COL_MAPPING</code> vs query SELECT columns), and SQL quality rules.</p>
+    </div>
+    <div class="topbar-actions">
+        <div id="themeSelectorMount"></div>
+        <button id="rulesButton" class="button secondary" type="button">View SQL rules</button>
+    </div>
+</header>
+
+<main>
+    <section class="workspace panel">
+        <div class="panel-heading">
+            <div>
+                <p class="step">01 · INPUT & CONFIGURATION</p>
+                <div class="heading-with-mode">
+                    <h2>Properties & Template Input</h2>
+                    <span id="modeIndicator" class="mode-pill mode-standard">🗄️ Standard SQL Query Catalog</span>
+                </div>
+            </div>
+            <div class="input-actions">
+                <label class="button secondary file-button" for="fileInput">Choose .properties</label>
+                <input id="fileInput" type="file" accept=".properties,text/plain,.ini" hidden>
+                <label class="button secondary file-button" for="htmlFileInput">Choose .html template</label>
+                <input id="htmlFileInput" type="file" accept=".html,.htm,text/html" hidden>
+                <button id="sampleButton" class="button ghost" type="button" title="Load standard application queries (No template/HTML sections)">Load DB Queries (Normal DB)</button>
+                <button id="sampleTemplateOnlyButton" class="button ghost" type="button" title="Load Dossier template properties only without HTML">Load Template Only</button>
+                <button id="sampleDossierButton" class="button ghost highlight-btn" type="button" title="Load matching template properties + HTML pair for end-to-end sync">Load Template + HTML Pair</button>
+                <button id="clearButton" class="button ghost" type="button">Clear</button>
+            </div>
+        </div>
+
+        <div class="dual-input-grid">
+            <!-- Left Pane: Properties File -->
+            <div id="dropZone" class="drop-zone flex-pane">
+                <div class="pane-header">
+                    <label for="fileName">📄 1. Properties / Template Configuration</label>
+                    <span class="pane-badge">Required</span>
+                </div>
+                <input id="fileName" class="file-name" value="application.properties" maxlength="180" autocomplete="off">
+                <label class="sr-only" for="propertiesInput">Properties source</label>
+                <textarea id="propertiesInput" spellcheck="false" placeholder="Paste your application.properties, queries.properties, or TemplateGen [Section] configuration here..."></textarea>
+                <p class="drop-hint">Supports <code>key=value</code>, SQL multiline queries, and TemplateGen sections (<code>[TemplateDetails]</code>, <code>[TableNames]</code>, <code>[Grids]</code>, <code>TEMP_DB_COL_MAPPING</code>).</p>
+            </div>
+
+            <!-- Right Pane: HTML Template File -->
+            <div id="htmlDropZone" class="drop-zone flex-pane html-pane">
+                <div class="pane-header">
+                    <label for="htmlFileName">🌐 2. Matching HTML Template (.html)</label>
+                    <span id="htmlReqBadge" class="pane-badge optional-badge">Optional for standard queries</span>
+                </div>
+                <input id="htmlFileName" class="file-name" value="" placeholder="(Optional) e.g., Dossier Repayment schedule ARB.html" maxlength="180" autocomplete="off">
+                <label class="sr-only" for="htmlInput">HTML Template source</label>
+                <textarea id="htmlInput" spellcheck="false" placeholder="Paste your matching HTML template here to cross-verify ##placeholders## and grid sections against the property file..."></textarea>
+                <p class="drop-hint">Extracts <code>##placeholder##</code> tags and grid identifiers to verify 100% synchronization against property mappings.</p>
+            </div>
+        </div>
+
+        <div class="run-row">
+            <p id="statusText" class="status-text" role="status" aria-live="polite">Ready to analyze properties.</p>
+            <button id="analyzeButton" class="button primary" type="button">Analyze configuration & HTML</button>
+        </div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-header">
+            <div>
+                <p class="step">02 · RESULTS</p>
+                <h2 id="resultFile">Analysis Overview</h2>
+            </div>
+            <div class="input-actions">
+                <button id="jsonButton" class="button secondary" type="button">Download JSON</button>
+                <button id="csvButton" class="button secondary" type="button">Download CSV</button>
+            </div>
+        </div>
+
+        <!-- HTML ↔ Property Traceability & Cross-Verification Matrix Card -->
+        <div id="htmlTraceabilityCard" class="template-panel html-cross-panel hidden">
+            <div class="template-header">
+                <div class="template-title-group">
+                    <span class="template-badge-pill html-pill">HTML ↔ PROPERTY TRACEABILITY & CROSS-VERIFICATION</span>
+                    <h3 id="htmlCrossHeading">HTML Template & Property Field Synchronization</h3>
+                    <p id="htmlCrossSub" class="template-sub">Reconciling HTML <code>##placeholders##</code> &amp; grids with property <code>TEMP_DB_COL_MAPPING</code> and SQL query columns.</p>
+                </div>
+                <div id="htmlOverallBadge" class="overall-status-badge pass">
+                    <span id="htmlOverallIcon">✓</span>
+                    <span id="htmlOverallText">HTML SYNCHRONIZED</span>
+                </div>
+            </div>
+
+            <!-- HTML Traceability Metrics -->
+            <div class="html-metrics-grid">
+                <div class="html-stat-card">
+                    <span>Total HTML / Property Elements</span>
+                    <strong id="htmlTotalCount">0</strong>
+                    <small>Tracked tokens</small>
+                </div>
+                <div class="html-stat-card stat-pass">
+                    <span>🟢 Synchronized & Bound</span>
+                    <strong id="htmlMatchedCount">0</strong>
+                    <small>Exact 1-to-1 match</small>
+                </div>
+                <div class="html-stat-card stat-fail">
+                    <span>🔴 Missing in HTML</span>
+                    <strong id="htmlMissingCount">0</strong>
+                    <small>Declared in prop, absent in HTML</small>
+                </div>
+                <div class="html-stat-card stat-warn">
+                    <span>🟠 Unmapped in Properties</span>
+                    <strong id="htmlUnmappedCount">0</strong>
+                    <small>Tag in HTML, missing in prop</small>
+                </div>
+            </div>
+
+            <!-- HTML Cross Check Table Matrix -->
+            <div class="mapping-matrix-container">
+                <div class="mapping-matrix-header">
+                    <div>
+                        <h4>End-to-End Traceability Matrix (HTML ➔ Property ➔ SQL)</h4>
+                        <p class="mapping-sub">Validates bidirectional synchronization between HTML tags (<code>##...##</code>), Property <code>TEMP_DB_COL_MAPPING</code>, and SQL <code>SELECT</code> aliases.</p>
+                    </div>
+                    <div class="mapping-filter-pills">
+                        <button class="map-pill active" type="button" data-htmlfilter="all">All Elements (<span id="countHtmlAll">0</span>)</button>
+                        <button class="map-pill" type="button" data-htmlfilter="discrepancies">Discrepancies Only (<span id="countHtmlDiscrepancies">0</span>)</button>
+                        <button class="map-pill" type="button" data-htmlfilter="missing_in_html">Missing in HTML (<span id="countHtmlMissing">0</span>)</button>
+                        <button class="map-pill" type="button" data-htmlfilter="unmapped">Unmapped in Prop (<span id="countHtmlUnmapped">0</span>)</button>
+                        <button class="map-pill" type="button" data-htmlfilter="matched">Matched (<span id="countHtmlMatched">0</span>)</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="mapping-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Element Type</th>
+                                <th>HTML Placeholder / Tag</th>
+                                <th>Property Section &amp; Key</th>
+                                <th>Bound SQL Query Column</th>
+                                <th>Verification Note / Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="htmlCrossTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template & Dossier Integrity Card (Rendered for Template Files) -->
+        <div id="templateIntegrityCard" class="template-panel hidden">
+            <div class="template-header">
+                <div class="template-title-group">
+                    <span class="template-badge-pill">DOSSIER TEMPLATE INTERNAL VALIDATION</span>
+                    <h3 id="templateStatusHeading">Template Configuration & Column Mapping Integrity</h3>
+                    <p id="templateStatusSub" class="template-sub">Evaluating core business & structural rules for Dossier generation.</p>
+                </div>
+                <div id="templateOverallBadge" class="overall-status-badge pass">
+                    <span id="templateOverallIcon">✓</span>
+                    <span id="templateOverallText">ALL RULES SATISFIED</span>
+                </div>
+            </div>
+
+            <!-- Rules Grid -->
+            <div id="rulesListGrid" class="rules-grid"></div>
+
+            <!-- Column Mapping Verification Matrix -->
+            <div class="mapping-matrix-container">
+                <div class="mapping-matrix-header">
+                    <div>
+                        <h4>Column Mapping Verification Matrix (Property ↔ SQL)</h4>
+                        <p class="mapping-sub">Verifies that every column in <code>col_lbl</code> and <code>TEMP_DB_COL_MAPPING</code> exists in the query's SELECT output result set.</p>
+                    </div>
+                    <div class="mapping-filter-pills">
+                        <button class="map-pill active" type="button" data-mapfilter="all">All (<span id="countMapAll">0</span>)</button>
+                        <button class="map-pill" type="button" data-mapfilter="failed">Missing in Query (<span id="countMapFailed">0</span>)</button>
+                        <button class="map-pill" type="button" data-mapfilter="matched">Matched (<span id="countMapMatched">0</span>)</button>
+                        <button class="map-pill" type="button" data-mapfilter="tables">Table Mappings</button>
+                        <button class="map-pill" type="button" data-mapfilter="grids">Grid Mappings</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="mapping-table">
+                        <thead>
+                            <tr>
+                                <th>Section</th>
+                                <th>Mapping Type</th>
+                                <th>Template Variable / Label</th>
+                                <th>Target DB Column</th>
+                                <th>Status</th>
+                                <th>Result / Output Columns Found</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mappingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <article id="gateCard" class="metric-card gate-card">
+                <span>SQL Quality gate</span>
+                <strong id="gateValue">—</strong>
+                <small id="gateReason">—</small>
+            </article>
+            <article class="metric-card">
+                <span>Total Properties</span>
+                <strong id="totalProperties">0</strong>
+                <small id="propertiesSplit">—</small>
+            </article>
+            <article class="metric-card">
+                <span>SQL Queries Detected</span>
+                <strong id="sqlQueriesCount">0</strong>
+                <small id="sqlHealthSummary">—</small>
+            </article>
+            <article class="metric-card">
+                <span>Total SQL Issues</span>
+                <strong id="totalIssues">0</strong>
+                <small id="severitySummary">—</small>
+            </article>
+            <article class="metric-card">
+                <span>Analysis Duration</span>
+                <strong id="durationTime">0 ms</strong>
+                <small id="timestampText">—</small>
+            </article>
+            <article class="metric-card latency-metric-card">
+                <span>Total Batch Runtime (Est.)</span>
+                <strong id="batchRuntimeEstimate">—</strong>
+                <small id="batchRuntimeBreakdown">Sum across 100K vs 10M volume tiers</small>
+            </article>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="findings-filter-toolbar">
+            <div class="filter-controls-row">
+                <div class="search-box-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input id="searchKey" class="search-box" type="search" placeholder="Search property key, section, SQL text, rule ID (e.g. TSA-MAINT-003), or issue..." aria-label="Search properties">
+                    <button id="clearPropSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">×</button>
+                </div>
+                <div class="rule-select-wrapper">
+                    <label for="propRuleSelectFilter" class="sr-only">Filter by SQL Rule</label>
+                    <select id="propRuleSelectFilter" class="rule-select" aria-label="Filter by SQL rule">
+                        <option value="ALL">All SQL Rules</option>
+                    </select>
+                </div>
+                <div class="view-mode-toggle">
+                    <button id="propViewModeQueriesBtn" class="mode-btn active" type="button" title="View by Property Queries">🗂️ Queries View</button>
+                    <button id="propViewModeRulesBtn" class="mode-btn" type="button" title="Group Findings by Rule across all properties">📑 Group by Rule</button>
+                </div>
+            </div>
+
+            <div class="filter-chips-row">
+                <div class="filter-group">
+                    <span class="filter-group-label">Status:</span>
+                    <div class="filter-chips-group">
+                        <button class="filter-pill active" type="button" data-filter="all">All (<span id="countPropAll">0</span>)</button>
+                        <button class="filter-pill" type="button" data-filter="sql-issues">With Issues (<span id="countPropIssues">0</span>)</button>
+                        <button class="filter-pill" type="button" data-filter="sql-clean">Clean (<span id="countPropClean">0</span>)</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-group-label">Severity:</span>
+                    <div id="propSeverityFilters" class="filter-chips-group"></div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-group-label">Type:</span>
+                    <div id="propTypeFilters" class="filter-chips-group"></div>
+                </div>
+                <button id="resetPropFiltersBtn" class="button ghost reset-filters-btn hidden" type="button">Reset Filters</button>
+            </div>
+
+            <div class="filter-status-row">
+                <span id="propFilterCountText" class="filter-count-text">Showing 0 queries</span>
+                <div id="propActiveFilterTags" class="active-filter-tags"></div>
+            </div>
+        </div>
+
+        <!-- Property Queries List -->
+        <div id="entriesContainer" class="entries-list"></div>
+
+        <!-- Grouped Rules Accordion Container -->
+        <div id="propGroupedRulesContainer" class="grouped-issues-list hidden"></div>
+    </section>
+</main>
+<script src="../theme-manager.js?v=20260815-1"></script>
+<script src="app.js?v=20260815-1" defer></script>
+</body>
+</html>

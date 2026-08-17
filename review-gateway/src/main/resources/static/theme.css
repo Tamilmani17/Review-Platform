@@ -1,0 +1,755 @@
+/* ==============================================================================
+   REVIEW PLATFORM - LIQUID GLASS & MULTI-THEME DESIGN SYSTEM
+   Supported Themes:
+   1. apple-glass (Hero: iPhone Liquid Glass / Frosted Translucent Acrylic)
+   2. emerald     (Emerald Luxury / Jade & Gold Prestige)
+   3. cyberpunk   (Cyberpunk Neon OLED Dark with Radiant Glows)
+   4. dracula     (Dracula Obsidian Developer IDE Dark)
+   5. nordic      (Nordic Frost Minimal Clean Light)
+   6. sunset      (Sunset Amber & Warm Solarized)
+   ============================================================================== */
+
+/* --- Default: No Theme (Classic Clean Enterprise) --- */
+:root,
+[data-theme="none"] {
+    --theme-name: "none";
+    --ink: #0f172a;
+    --muted: #64748b;
+    --paper: #f8fafc;
+    --paper-gradient: #f8fafc;
+    --panel: #ffffff;
+    --panel-solid: #ffffff;
+    --panel-glass: #ffffff;
+    --panel-header: #f1f5f9;
+    --line: #e2e8f0;
+    --line-border: #e2e8f0;
+    --line-specular: #e2e8f0;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-glow: transparent;
+    --accent-light: #eff6ff;
+
+    --orb-color-1: transparent;
+    --orb-color-2: transparent;
+    --orb-color-3: transparent;
+
+    --critical: #dc2626;
+    --critical-bg: #fef2f2;
+    --critical-border: #fecaca;
+
+    --major: #ea580c;
+    --major-bg: #fff7ed;
+    --major-border: #fed7aa;
+
+    --minor: #d97706;
+    --minor-bg: #fffbeb;
+    --minor-border: #fde68a;
+
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-glass: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --backdrop-blur: none;
+    --code-bg: #0f172a;
+    --code-ink: #f8fafc;
+    --input-bg: #ffffff;
+    --pill-bg: #f1f5f9;
+}
+
+/* --- Theme 1: Liquid Glass (iPhone Liquid Glassmorphism) --- */
+[data-theme="apple-glass"] {
+    --theme-name: "apple-glass";
+    --ink: #111827;
+    --muted: #4b5563;
+    --paper: #f0f4f8;
+    --paper-gradient: #f0f4f8;
+    --panel: rgba(255, 255, 255, 0.68);
+    --panel-solid: #ffffff;
+    --panel-glass: rgba(255, 255, 255, 0.65);
+    --panel-header: rgba(248, 250, 252, 0.72);
+    --line: rgba(255, 255, 255, 0.6);
+    --line-border: rgba(0, 0, 0, 0.08);
+    --line-specular: rgba(255, 255, 255, 0.9);
+    --accent: #0071e3;
+    --accent-dark: #0058b6;
+    --accent-glow: rgba(0, 113, 227, 0.32);
+    --accent-light: rgba(0, 113, 227, 0.1);
+
+    --orb-color-1: rgba(0, 113, 227, 0.22);
+    --orb-color-2: rgba(168, 85, 247, 0.18);
+    --orb-color-3: rgba(16, 185, 129, 0.16);
+
+    --critical: #ef4444;
+    --critical-bg: rgba(239, 68, 68, 0.12);
+    --critical-border: rgba(239, 68, 68, 0.35);
+
+    --major: #f59e0b;
+    --major-bg: rgba(245, 158, 11, 0.14);
+    --major-border: rgba(245, 158, 11, 0.4);
+
+    --minor: #eab308;
+    --minor-bg: rgba(234, 179, 8, 0.14);
+    --minor-border: rgba(234, 179, 8, 0.4);
+
+    --info: #0284c7;
+    --info-bg: rgba(2, 132, 199, 0.12);
+    --info-border: rgba(2, 132, 199, 0.35);
+
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.14);
+    --success-border: rgba(16, 185, 129, 0.35);
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+    --shadow-glass: 0 20px 45px rgba(0, 30, 60, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    --backdrop-blur: blur(28px) saturate(200%);
+    --code-bg: rgba(17, 24, 39, 0.95);
+    --code-ink: #f9fafb;
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --pill-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* --- Theme 2: Emerald (Enterprise Luxury Jade & Emerald) --- */
+[data-theme="emerald"] {
+    --theme-name: "emerald";
+    --ink: #0f231c;
+    --muted: #4a6157;
+    --paper: #f2f7f4;
+    --paper-gradient: #f2f7f4;
+    --panel: rgba(255, 255, 255, 0.85);
+    --panel-solid: #ffffff;
+    --panel-glass: rgba(255, 255, 255, 0.8);
+    --panel-header: rgba(244, 249, 246, 0.9);
+    --line: #d1dfd7;
+    --line-border: #d1dfd7;
+    --line-specular: #ffffff;
+    --accent: #005039;
+    --accent-dark: #003a28;
+    --accent-glow: rgba(0, 80, 57, 0.3);
+    --accent-light: #e6f4ef;
+
+    --orb-color-1: rgba(0, 80, 57, 0.18);
+    --orb-color-2: rgba(16, 185, 129, 0.16);
+    --orb-color-3: rgba(212, 175, 55, 0.14);
+
+    --critical: #ad2332;
+    --critical-bg: #fdf2f2;
+    --critical-border: #f8b4b4;
+
+    --major: #c25b12;
+    --major-bg: #fdf6ec;
+    --major-border: #f8c998;
+
+    --minor: #856404;
+    --minor-bg: #fff3cd;
+    --minor-border: #ffeeba;
+
+    --info: #1b6ca8;
+    --info-bg: #edf6fd;
+    --info-border: #b8daf5;
+
+    --success: #005039;
+    --success-bg: #e6f4ef;
+    --success-border: #a3d9c7;
+
+    --shadow: 0 16px 36px rgba(18, 102, 79, 0.08);
+    --shadow-glass: 0 16px 36px rgba(18, 102, 79, 0.08);
+    --backdrop-blur: blur(20px);
+    --code-bg: #091712;
+    --code-ink: #e8f5f0;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --pill-bg: #e8f2ec;
+}
+
+/* --- Theme 3: Cyberpunk Neon Matrix (OLED Dark Neon) --- */
+[data-theme="cyberpunk"] {
+    --theme-name: "cyberpunk";
+    --ink: #f3f4f6;
+    --muted: #9ca3af;
+    --paper: #080b11;
+    --paper-gradient: #080b11;
+    --panel: rgba(17, 24, 39, 0.85);
+    --panel-solid: #111827;
+    --panel-glass: rgba(17, 24, 39, 0.8);
+    --panel-header: rgba(31, 41, 55, 0.85);
+    --line: rgba(0, 242, 254, 0.22);
+    --line-border: rgba(0, 242, 254, 0.22);
+    --line-specular: rgba(0, 242, 254, 0.5);
+    --accent: #00f2fe;
+    --accent-dark: #00b8c4;
+    --accent-glow: rgba(0, 242, 254, 0.55);
+    --accent-light: rgba(0, 242, 254, 0.16);
+
+    --orb-color-1: rgba(0, 242, 254, 0.25);
+    --orb-color-2: rgba(244, 63, 94, 0.22);
+    --orb-color-3: rgba(168, 85, 247, 0.2);
+
+    --critical: #ff3366;
+    --critical-bg: rgba(255, 51, 102, 0.2);
+    --critical-border: rgba(255, 51, 102, 0.5);
+
+    --major: #ffaa00;
+    --major-bg: rgba(255, 170, 0, 0.2);
+    --major-border: rgba(255, 170, 0, 0.5);
+
+    --minor: #ffd700;
+    --minor-bg: rgba(255, 215, 0, 0.18);
+    --minor-border: rgba(255, 215, 0, 0.45);
+
+    --info: #00f2fe;
+    --info-bg: rgba(0, 242, 254, 0.18);
+    --info-border: rgba(0, 242, 254, 0.45);
+
+    --success: #00ff88;
+    --success-bg: rgba(0, 255, 136, 0.2);
+    --success-border: rgba(0, 255, 136, 0.45);
+
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 242, 254, 0.12);
+    --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 242, 254, 0.2);
+    --backdrop-blur: blur(24px) saturate(200%);
+    --code-bg: #05070c;
+    --code-ink: #00ffcc;
+    --input-bg: rgba(15, 23, 42, 0.9);
+    --pill-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Theme 4: Dracula Obsidian (Developer IDE Dark) --- */
+[data-theme="dracula"] {
+    --theme-name: "dracula";
+    --ink: #f8f8f2;
+    --muted: #959cb6;
+    --paper: #191a21;
+    --paper-gradient: #191a21;
+    --panel: rgba(33, 34, 44, 0.88);
+    --panel-solid: #21222c;
+    --panel-glass: rgba(33, 34, 44, 0.85);
+    --panel-header: #282a36;
+    --line: #44475a;
+    --line-border: #44475a;
+    --line-specular: #6272a4;
+    --accent: #bd93f9;
+    --accent-dark: #a277e0;
+    --accent-glow: rgba(189, 147, 249, 0.4);
+    --accent-light: rgba(189, 147, 249, 0.18);
+
+    --orb-color-1: rgba(189, 147, 249, 0.2);
+    --orb-color-2: rgba(139, 233, 253, 0.18);
+    --orb-color-3: rgba(255, 121, 198, 0.15);
+
+    --critical: #ff5555;
+    --critical-bg: rgba(255, 85, 85, 0.2);
+    --critical-border: rgba(255, 85, 85, 0.5);
+
+    --major: #ffb86c;
+    --major-bg: rgba(255, 184, 108, 0.2);
+    --major-border: rgba(255, 184, 108, 0.5);
+
+    --minor: #f1fa8c;
+    --minor-bg: rgba(241, 250, 140, 0.16);
+    --minor-border: rgba(241, 250, 140, 0.45);
+
+    --info: #8be9fd;
+    --info-bg: rgba(139, 233, 253, 0.16);
+    --info-border: rgba(139, 233, 253, 0.45);
+
+    --success: #50fa7b;
+    --success-bg: rgba(80, 250, 123, 0.2);
+    --success-border: rgba(80, 250, 123, 0.5);
+
+    --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    --shadow-glass: 0 16px 36px rgba(0, 0, 0, 0.45);
+    --backdrop-blur: blur(20px);
+    --code-bg: #14151b;
+    --code-ink: #f8f8f2;
+    --input-bg: #282a36;
+    --pill-bg: #282a36;
+}
+
+/* --- Theme 5: Nordic Frost (Minimal Clean Light) --- */
+[data-theme="nordic"] {
+    --theme-name: "nordic";
+    --ink: #0f172a;
+    --muted: #475569;
+    --paper: #f8fafc;
+    --paper-gradient: #f8fafc;
+    --panel: rgba(255, 255, 255, 0.92);
+    --panel-solid: #ffffff;
+    --panel-glass: rgba(255, 255, 255, 0.88);
+    --panel-header: #f1f5f9;
+    --line: #e2e8f0;
+    --line-border: #e2e8f0;
+    --line-specular: #ffffff;
+    --accent: #0284c7;
+    --accent-dark: #0369a1;
+    --accent-glow: rgba(2, 132, 199, 0.28);
+    --accent-light: #e0f2fe;
+
+    --orb-color-1: rgba(2, 132, 199, 0.14);
+    --orb-color-2: rgba(14, 165, 233, 0.12);
+    --orb-color-3: rgba(99, 102, 241, 0.1);
+
+    --critical: #dc2626;
+    --critical-bg: #fef2f2;
+    --critical-border: #fecaca;
+
+    --major: #ea580c;
+    --major-bg: #fff7ed;
+    --major-border: #fed7aa;
+
+    --minor: #d97706;
+    --minor-bg: #fffbeb;
+    --minor-border: #fde68a;
+
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-glass: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --backdrop-blur: blur(14px);
+    --code-bg: #0f172a;
+    --code-ink: #e2e8f0;
+    --input-bg: #ffffff;
+    --pill-bg: #e2e8f0;
+}
+
+/* --- Theme 6: Sunset Amber (Warm Solarized) --- */
+[data-theme="sunset"] {
+    --theme-name: "sunset";
+    --ink: #292524;
+    --muted: #78716c;
+    --paper: #fcf9f2;
+    --paper-gradient: #fcf9f2;
+    --panel: rgba(255, 255, 255, 0.9);
+    --panel-solid: #ffffff;
+    --panel-glass: rgba(255, 255, 255, 0.85);
+    --panel-header: #fbf5ea;
+    --line: #e7dfd4;
+    --line-border: #e7dfd4;
+    --line-specular: #ffffff;
+    --accent: #d97706;
+    --accent-dark: #b45309;
+    --accent-glow: rgba(217, 119, 6, 0.32);
+    --accent-light: #fef3c7;
+
+    --orb-color-1: rgba(217, 119, 6, 0.16);
+    --orb-color-2: rgba(234, 88, 12, 0.14);
+    --orb-color-3: rgba(245, 158, 11, 0.12);
+
+    --critical: #b91c1c;
+    --critical-bg: #fef2f2;
+    --critical-border: #fca5a5;
+
+    --major: #c2410c;
+    --major-bg: #fff7ed;
+    --major-border: #fdba74;
+
+    --minor: #b45309;
+    --minor-bg: #fffbeb;
+    --minor-border: #fcd34d;
+
+    --info: #0369a1;
+    --info-bg: #f0f9ff;
+    --info-border: #7dd3fc;
+
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+
+    --shadow: 0 14px 34px rgba(41, 37, 36, 0.07);
+    --shadow-glass: 0 14px 34px rgba(41, 37, 36, 0.07);
+    --backdrop-blur: blur(16px);
+    --code-bg: #1c1917;
+    --code-ink: #fef3c7;
+    --input-bg: #ffffff;
+    --pill-bg: #f3ece0;
+}
+
+/* --- Theme 7: Batman (Dark Knight / Gotham Shadow) --- */
+[data-theme="batman"] {
+    --theme-name: "batman";
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --paper: #090a0f;
+    --paper-gradient: #090a0f;
+    --panel: rgba(18, 20, 28, 0.88);
+    --panel-solid: #12141c;
+    --panel-glass: rgba(18, 20, 28, 0.82);
+    --panel-header: rgba(26, 29, 40, 0.92);
+    --line: rgba(245, 158, 11, 0.24);
+    --line-border: rgba(255, 255, 255, 0.1);
+    --line-specular: rgba(245, 158, 11, 0.6);
+    --accent: #f59e0b;
+    --accent-dark: #d97706;
+    --accent-glow: rgba(245, 158, 11, 0.5);
+    --accent-light: rgba(245, 158, 11, 0.14);
+
+    --orb-color-1: rgba(245, 158, 11, 0.28);
+    --orb-color-2: rgba(30, 41, 59, 0.4);
+    --orb-color-3: rgba(251, 191, 36, 0.2);
+
+    --critical: #ef4444;
+    --critical-bg: rgba(239, 68, 68, 0.2);
+    --critical-border: rgba(239, 68, 68, 0.5);
+
+    --major: #f97316;
+    --major-bg: rgba(249, 115, 22, 0.2);
+    --major-border: rgba(249, 115, 22, 0.5);
+
+    --minor: #facc15;
+    --minor-bg: rgba(250, 204, 21, 0.18);
+    --minor-border: rgba(250, 204, 21, 0.45);
+
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.16);
+    --info-border: rgba(56, 189, 248, 0.45);
+
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.2);
+    --success-border: rgba(16, 185, 129, 0.45);
+
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.8), 0 0 16px rgba(245, 158, 11, 0.12);
+    --shadow-glass: 0 24px 55px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 0 22px rgba(245, 158, 11, 0.2);
+    --backdrop-blur: blur(24px) saturate(180%);
+    --code-bg: #06070a;
+    --code-ink: #fbbf24;
+    --input-bg: rgba(18, 20, 28, 0.95);
+    --pill-bg: rgba(245, 158, 11, 0.1);
+}
+
+/* --- Theme 8: No Theme (Classic Clean Enterprise) --- */
+[data-theme="none"] {
+    --theme-name: "none";
+    --ink: #0f172a;
+    --muted: #64748b;
+    --paper: #f8fafc;
+    --paper-gradient: #f8fafc;
+    --panel: #ffffff;
+    --panel-solid: #ffffff;
+    --panel-glass: #ffffff;
+    --panel-header: #f1f5f9;
+    --line: #e2e8f0;
+    --line-border: #e2e8f0;
+    --line-specular: #e2e8f0;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-glow: transparent;
+    --accent-light: #eff6ff;
+
+    --orb-color-1: transparent;
+    --orb-color-2: transparent;
+    --orb-color-3: transparent;
+
+    --critical: #dc2626;
+    --critical-bg: #fef2f2;
+    --critical-border: #fecaca;
+
+    --major: #ea580c;
+    --major-bg: #fff7ed;
+    --major-border: #fed7aa;
+
+    --minor: #d97706;
+    --minor-bg: #fffbeb;
+    --minor-border: #fde68a;
+
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-glass: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --backdrop-blur: none;
+    --code-bg: #0f172a;
+    --code-ink: #f8fafc;
+    --input-bg: #ffffff;
+    --pill-bg: #f1f5f9;
+}
+
+:root:not([data-theme]) .liquid-bg-canvas,
+[data-theme="none"] .liquid-bg-canvas {
+    display: none !important;
+}
+
+/* ==============================================================================
+   DYNAMIC LIQUID AMBIENT BACKGROUND (iPhone Liquid Animation)
+   ============================================================================== */
+.liquid-bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.liquid-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.85;
+    mix-blend-mode: normal;
+    will-change: transform, border-radius;
+}
+
+.orb-primary {
+    top: -10vw;
+    left: -10vw;
+    width: 55vw;
+    height: 55vw;
+    background: var(--orb-color-1);
+    animation: liquidOrbFloat1 18s ease-in-out infinite alternate;
+}
+
+.orb-secondary {
+    top: 25vh;
+    right: -15vw;
+    width: 50vw;
+    height: 50vw;
+    background: var(--orb-color-2);
+    animation: liquidOrbFloat2 22s ease-in-out infinite alternate;
+}
+
+.orb-tertiary {
+    bottom: -15vw;
+    left: 20vw;
+    width: 60vw;
+    height: 60vw;
+    background: var(--orb-color-3);
+    animation: liquidOrbFloat3 26s ease-in-out infinite alternate;
+}
+
+@keyframes liquidOrbFloat1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    50% {
+        transform: translate(8vw, 12vh) scale(1.12);
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%;
+    }
+    100% {
+        transform: translate(14vw, 5vh) scale(0.95);
+        border-radius: 50% 50% 60% 40% / 60% 40% 50% 50%;
+    }
+}
+
+@keyframes liquidOrbFloat2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+        border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+    }
+    50% {
+        transform: translate(-10vw, 15vh) scale(1.15);
+        border-radius: 40% 60% 60% 40% / 40% 60% 40% 60%;
+    }
+    100% {
+        transform: translate(-6vw, -8vh) scale(0.92);
+        border-radius: 60% 40% 50% 50% / 50% 50% 60% 40%;
+    }
+}
+
+@keyframes liquidOrbFloat3 {
+    0% {
+        transform: translate(0, 0) scale(1);
+        border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+    }
+    50% {
+        transform: translate(12vw, -10vh) scale(1.08);
+        border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+    }
+    100% {
+        transform: translate(-8vw, -14vh) scale(1.18);
+        border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+    }
+}
+
+/* ==============================================================================
+   LIQUID MICRO-INTERACTIONS & SPRING ANIMATIONS
+   ============================================================================== */
+/* Liquid spring transition for interactive elements */
+body, .panel, .module, .topbar, .tab, .button, .drop-zone, .metric-card, .rule-card, .html-stat-card, .property-card, .tier-card, input, textarea, select {
+    transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.25s ease,
+                border-color 0.3s ease,
+                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.35s ease,
+                transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Liquid Button Press Physics */
+.button, .liquid-press, .tab, .filter-pill, .map-pill {
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+.button:active, .liquid-press:active, .tab:active, .filter-pill:active, .map-pill:active {
+    transform: scale(0.95) !important;
+}
+
+/* Liquid Glare Specular Sweep on Hover */
+.panel:hover, .metric-card:hover, .rule-card:hover, .property-card:hover, .tier-card:hover {
+    box-shadow: var(--shadow-glass), 0 12px 32px var(--accent-glow) !important;
+}
+
+/* Shimmer Keyframe */
+@keyframes liquidShimmer {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(200%) rotate(25deg); }
+}
+
+/* Cascade Slide Up Entrance */
+@keyframes liquidSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.results, .template-panel, .property-card, .issues-panel {
+    animation: liquidSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==============================================================================
+   THEME SELECTOR WIDGET
+   ============================================================================== */
+.theme-selector-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 1000;
+}
+
+.theme-btn-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--panel);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.83rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.theme-btn-trigger:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px var(--accent-glow);
+    border-color: var(--accent);
+}
+.theme-btn-trigger .swatch-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+.theme-caret {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+}
+.theme-btn-trigger[aria-expanded="true"] .theme-caret {
+    transform: rotate(180deg);
+}
+
+.theme-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 230px;
+    padding: 8px;
+    background: var(--panel-solid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000;
+}
+.theme-dropdown-menu.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.theme-opt-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-opt-btn:hover {
+    background: var(--pill-bg);
+    transform: translateX(3px);
+}
+.theme-opt-btn.active-theme {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 800;
+}
+.theme-opt-preview {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.theme-opt-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+/* Global Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
